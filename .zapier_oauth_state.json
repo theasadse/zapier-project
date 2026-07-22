@@ -1,0 +1,104 @@
+{
+  "server_url": "https://mcp.zapier.com/api/v1/connect",
+  "callback_url": "http://127.0.0.1:8501/zapier/callback",
+  "protected_resource_metadata": {
+    "resource": "https://mcp.zapier.com/api/v1/connect",
+    "authorization_servers": [
+      "https://mcp.zapier.com/"
+    ],
+    "jwks_uri": null,
+    "scopes_supported": [
+      "openid",
+      "profile",
+      "email"
+    ],
+    "bearer_methods_supported": [
+      "header"
+    ],
+    "resource_signing_alg_values_supported": null,
+    "resource_name": null,
+    "resource_documentation": null,
+    "resource_policy_uri": null,
+    "resource_tos_uri": null,
+    "tls_client_certificate_bound_access_tokens": null,
+    "authorization_details_types_supported": null,
+    "dpop_signing_alg_values_supported": null,
+    "dpop_bound_access_tokens_required": null
+  },
+  "oauth_metadata": {
+    "issuer": "https://mcp.zapier.com/",
+    "authorization_endpoint": "https://mcp.zapier.com/oauth/authorize",
+    "token_endpoint": "https://mcp.zapier.com/api/v1/oauth/token",
+    "registration_endpoint": "https://mcp.zapier.com/api/v1/oauth/register",
+    "scopes_supported": [
+      "openid",
+      "profile",
+      "email"
+    ],
+    "response_types_supported": [
+      "code"
+    ],
+    "response_modes_supported": null,
+    "grant_types_supported": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "token_endpoint_auth_methods_supported": [
+      "none",
+      "client_secret_post",
+      "client_secret_basic"
+    ],
+    "token_endpoint_auth_signing_alg_values_supported": null,
+    "service_documentation": null,
+    "ui_locales_supported": null,
+    "op_policy_uri": null,
+    "op_tos_uri": null,
+    "revocation_endpoint": "https://mcp.zapier.com/api/v1/oauth/revoke",
+    "revocation_endpoint_auth_methods_supported": null,
+    "revocation_endpoint_auth_signing_alg_values_supported": null,
+    "introspection_endpoint": null,
+    "introspection_endpoint_auth_methods_supported": null,
+    "introspection_endpoint_auth_signing_alg_values_supported": null,
+    "code_challenge_methods_supported": [
+      "plain",
+      "S256"
+    ],
+    "client_id_metadata_document_supported": null
+  },
+  "client_info": {
+    "redirect_uris": [
+      "http://127.0.0.1:8501/zapier/callback"
+    ],
+    "token_endpoint_auth_method": "none",
+    "grant_types": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "response_types": [
+      "code"
+    ],
+    "scope": "openid profile email",
+    "client_name": "Zapier Google Calendar Maker",
+    "client_uri": null,
+    "logo_uri": null,
+    "contacts": null,
+    "tos_uri": null,
+    "policy_uri": null,
+    "jwks_uri": null,
+    "jwks": null,
+    "software_id": null,
+    "software_version": null,
+    "client_id": "+x8cT9vinFRvdZRIubNvOdM/EaDI0KVnR1I8hhzNLqk=",
+    "client_secret": null,
+    "client_id_issued_at": 1784699511,
+    "client_secret_expires_at": null
+  },
+  "token": {
+    "access_token": "1ey4+vvdzBdn3lNEqqzvglSBYD2AqDz3KTC5Bdma77o=",
+    "token_type": "Bearer",
+    "expires_in": 3600,
+    "scope": "openid profile email",
+    "refresh_token": "WgcfA/tSYgIIPzo+1fJw5bYug4JW8lZlwqErw2CLXOg="
+  },
+  "token_received_at": 1784708769.432717
+}

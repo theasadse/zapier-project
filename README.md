@@ -15,7 +15,7 @@ The app sends the request to a LangGraph agent powered by Google Gemini, which u
 
 - Web-based chat interface for scheduling requests
 - Integration with Google Gemini via LangChain
-- MCP-based tool access through Zapier
+- OAuth-based tool access through Zapier
 - Optional command-line testing script for MCP connectivity
 
 ## Project files
@@ -31,7 +31,7 @@ The app sends the request to a LangGraph agent powered by Google Gemini, which u
 - Python 3.10+
 - A Google Gemini API key
 - A running Zapier MCP server URL
-- A Zapier MCP secret/access token
+- A Zapier MCP OAuth connection
 
 ## Installation
 
@@ -60,8 +60,8 @@ Then update .env with your values:
 
 ```env
 GOOGLE_API_KEY=your_google_api_key_here
-ZAPIER_MCP_SERVER_URL=your_zapier_mcp_server_url_here
-ZAPIER_MCP_SECRET=your_zapier_mcp_secret_here
+ZAPIER_MCP_SERVER_URL=https://mcp.zapier.com/api/v1/connect?token=your_token_here
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
 ## Running the app
@@ -78,6 +78,10 @@ Then open your browser at:
 http://127.0.0.1:8501/
 ```
 
+From the app, click **Connect Zapier** and complete the browser-based OAuth flow once. The app saves the resulting access token locally and reuses it for future requests.
+
+If Zapier gives you a tokenized connect URL, paste the full URL including the `?token=...` query string into `ZAPIER_MCP_SERVER_URL`.
+
 ## Testing the MCP connection
 
 You can test the MCP setup from the command line:
@@ -88,6 +92,7 @@ python test_mcp.py "What tools are available?"
 
 ## Notes
 
-- The app expects the Zapier MCP server to be reachable and authenticated.
-- If the credentials are missing, the web app will return an error prompting you to provide them.
-- The Gemini model used in the current web app is gemini-2.0-flash.
+- The app expects the Zapier MCP server to be reachable and authenticated via OAuth.
+- If Zapier is not connected yet, the web app will prompt you to complete the browser authorization flow.
+- If Gemini returns a quota error, set `GEMINI_MODEL` to a model your project can access and make sure billing is enabled.
+- The Gemini model used in the current web app defaults to gemini-2.5-flash.
