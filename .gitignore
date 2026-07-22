@@ -1,0 +1,11 @@
+.env
+.env.example
+venv
+venv_311
+venv_312
+venv_3.12
+venv_3.11
+__pycache__
+.vscode
+*.pyc
+.ipynb_checkpoints
