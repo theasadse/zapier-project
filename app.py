@@ -1,7 +1,9 @@
 import os
 import asyncio
+import traceback
 from flask import Flask, request, jsonify, render_template_string
 from dotenv import load_dotenv
+import httpx
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.prebuilt import create_react_agent
@@ -13,6 +15,31 @@ from langchain_mcp_adapters.tools import load_mcp_tools
 
 app = Flask(__name__)
 load_dotenv()
+
+
+def find_http_status_error(exc):
+    if isinstance(exc, httpx.HTTPStatusError):
+        return exc
+
+    if isinstance(exc, BaseExceptionGroup):
+        for inner_exc in exc.exceptions:
+            matched = find_http_status_error(inner_exc)
+            if matched is not None:
+                return matched
+
+    cause = getattr(exc, "__cause__", None)
+    if cause is not None:
+        matched = find_http_status_error(cause)
+        if matched is not None:
+            return matched
+
+    context = getattr(exc, "__context__", None)
+    if context is not None:
+        matched = find_http_status_error(context)
+        if matched is not None:
+            return matched
+
+    return None
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -115,9 +142,9 @@ async def chat():
     data = request.json
     prompt = data.get("prompt")
     
-    g_key = data.get("google_key") or os.getenv("GOOGLE_API_KEY")
-    z_url = data.get("zapier_mcp_url") or os.getenv("ZAPIER_MCP_SERVER_URL")
-    z_secret = data.get("zapier_mcp_secret") or os.getenv("ZAPIER_MCP_SECRET")
+    g_key = (data.get("google_key") or os.getenv("GOOGLE_API_KEY") or "").strip()
+    z_url = (data.get("zapier_mcp_url") or os.getenv("ZAPIER_MCP_SERVER_URL") or "").strip()
+    z_secret = (data.get("zapier_mcp_secret") or os.getenv("ZAPIER_MCP_SECRET") or "").strip()
 
     if not g_key or not z_url or not z_secret:
         return jsonify({"error": "Missing API Keys or URL. Please provide them in the UI or .env file."}), 400
@@ -147,8 +174,15 @@ async def chat():
                         final_message = msg.content
                         
                 return jsonify({"response": final_message})
+    except BaseExceptionGroup as e:
+        http_error = find_http_status_error(e)
+        if http_error is not None and http_error.response is not None and http_error.response.status_code == 401:
+            return jsonify({
+                "error": "Zapier rejected the MCP credentials with 401 Unauthorized. Check the MCP server URL and regenerate/paste the Zapier MCP secret again."
+            }), 401
+        traceback.print_exc()
+        return jsonify({"error": f"{type(e).__name__}: {str(e)}"}), 400
     except Exception as e:
-        import traceback
         traceback.print_exc()
         return jsonify({"error": f"{type(e).__name__}: {str(e)}"}), 400
 
